@@ -9,6 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400;500&display=swap"
         rel="stylesheet">
+
     <style>
         *,
         *::before,
@@ -25,15 +26,19 @@
             --border: #e4e2dc;
             --border2: #ccc9bf;
             --accent: #1a1a1a;
-            --accent2: #4a6741;
-            --accent-bg: rgba(74, 103, 65, 0.08);
+            --green: #4a6741;
+            --green-bg: rgba(74, 103, 65, 0.08);
             --text: #1a1a1a;
             --muted: #8c8880;
             --muted2: #b8b4ac;
             --error: #c0392b;
+            --error-bg: rgba(192, 57, 43, 0.07);
             --ok: #4a6741;
+            --ok-bg: rgba(74, 103, 65, 0.08);
             --serif: 'Lora', Georgia, serif;
             --mono: 'DM Mono', monospace;
+            --radius: 10px;
+            --radius-lg: 16px;
         }
 
         html {
@@ -55,7 +60,7 @@
                 linear-gradient(var(--border) 1px, transparent 1px),
                 linear-gradient(90deg, var(--border) 1px, transparent 1px);
             background-size: 48px 48px;
-            opacity: 0.5;
+            opacity: 0.45;
             pointer-events: none;
             z-index: 0;
         }
@@ -63,12 +68,12 @@
         .page {
             position: relative;
             z-index: 1;
-            max-width: 1100px;
+            max-width: 1160px;
             margin: 0 auto;
-            padding: 3rem 2.5rem 5rem;
+            padding: 3rem 2.5rem 6rem;
             display: flex;
             flex-direction: column;
-            gap: 2.5rem;
+            gap: 2rem;
         }
 
         /* ── header ── */
@@ -78,31 +83,7 @@
             justify-content: space-between;
             padding-bottom: 1.5rem;
             border-bottom: 1px solid var(--border2);
-            animation: fadeDown 0.5s ease both;
-        }
-
-        @keyframes fadeDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            animation: fadeDown 0.45s ease both;
         }
 
         .brand-name {
@@ -110,21 +91,20 @@
             font-size: 2.2rem;
             font-weight: 400;
             letter-spacing: -0.02em;
-            color: var(--text);
             line-height: 1;
         }
 
         .brand-name em {
             font-style: italic;
-            color: var(--accent2);
+            color: var(--green);
         }
 
         .brand-sub {
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             color: var(--muted);
-            letter-spacing: 0.15em;
+            letter-spacing: 0.17em;
             text-transform: uppercase;
-            margin-top: 5px;
+            margin-top: 6px;
         }
 
         .status-pill {
@@ -134,16 +114,16 @@
             border: 1px solid var(--border2);
             border-radius: 99px;
             padding: 6px 14px;
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             color: var(--muted);
             cursor: pointer;
             background: var(--surface);
             transition: border-color 0.2s, box-shadow 0.2s;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
         }
 
         .status-pill:hover {
-            border-color: var(--accent2);
+            border-color: var(--green);
             box-shadow: 0 1px 8px rgba(74, 103, 65, 0.1);
         }
 
@@ -156,8 +136,8 @@
         }
 
         .status-dot.online {
-            background: var(--accent2);
-            box-shadow: 0 0 0 2px rgba(74, 103, 65, 0.2);
+            background: var(--green);
+            box-shadow: 0 0 0 3px rgba(74, 103, 65, 0.18);
         }
 
         /* ── tabs ── */
@@ -166,24 +146,24 @@
             gap: 2px;
             background: var(--surface2);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: var(--radius-lg);
             padding: 4px;
             width: fit-content;
-            animation: fadeDown 0.5s ease 0.05s both;
+            animation: fadeDown 0.45s ease 0.06s both;
         }
 
         .tab {
             padding: 8px 22px;
-            border-radius: 9px;
+            border-radius: var(--radius);
             font-family: var(--mono);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--muted);
             cursor: pointer;
             border: none;
             background: transparent;
-            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            transition: background 0.18s, color 0.18s, box-shadow 0.18s;
         }
 
         .tab.active {
@@ -196,27 +176,36 @@
             color: var(--text);
         }
 
-        /* ── main grid ── */
-        .main-grid {
+        /* ── layout ── */
+        .workspace {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 420px;
             gap: 1.25rem;
-            animation: fadeUp 0.6s ease 0.1s both;
+            animation: fadeUp 0.5s ease 0.08s both;
+            align-items: start;
+        }
+
+        .mode-panel {
+            display: none;
+        }
+
+        .mode-panel.active {
+            display: contents;
         }
 
         /* ── card ── */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: var(--radius-lg);
             padding: 1.75rem;
             display: flex;
             flex-direction: column;
-            gap: 1.4rem;
+            gap: 1.25rem;
         }
 
         .card-label {
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             letter-spacing: 0.22em;
             text-transform: uppercase;
             color: var(--muted2);
@@ -240,7 +229,7 @@
         }
 
         .field-label {
-            font-size: 0.63rem;
+            font-size: 0.62rem;
             color: var(--muted);
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -252,49 +241,45 @@
             width: 100%;
             background: var(--surface2);
             border: 1px solid var(--border);
-            border-radius: 9px;
+            border-radius: var(--radius);
             color: var(--text);
             font-family: var(--mono);
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             padding: 10px 12px;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
             line-height: 1.6;
         }
 
         textarea {
             resize: vertical;
-            min-height: 120px;
+            min-height: 110px;
         }
 
         textarea:focus,
         input[type=text]:focus,
         select:focus {
-            border-color: var(--accent2);
+            border-color: var(--green);
             box-shadow: 0 0 0 3px rgba(74, 103, 65, 0.1);
-            background: var(--surface);
-        }
-
-        select option {
             background: var(--surface);
         }
 
         /* ── dropzone ── */
         .dropzone {
             border: 1.5px dashed var(--border2);
-            border-radius: 10px;
-            padding: 1.6rem 1rem;
+            border-radius: var(--radius);
+            padding: 1.4rem 1rem;
             text-align: center;
             cursor: pointer;
             position: relative;
             background: var(--surface2);
-            transition: border-color 0.2s, background 0.2s;
+            transition: border-color 0.18s, background 0.18s;
         }
 
         .dropzone:hover,
         .dropzone.drag {
-            border-color: var(--accent2);
-            background: var(--accent-bg);
+            border-color: var(--green);
+            background: var(--green-bg);
         }
 
         .dropzone input {
@@ -305,22 +290,22 @@
         }
 
         .dz-icon {
-            font-size: 1.5rem;
-            margin-bottom: 6px;
-            opacity: 0.45;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            opacity: 0.35;
         }
 
         .dz-hint {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: var(--muted);
-            line-height: 1.8;
+            line-height: 1.9;
         }
 
         .dz-name {
-            font-size: 0.73rem;
-            color: var(--accent2);
-            margin-top: 5px;
-            min-height: 1.1em;
+            font-size: 0.7rem;
+            color: var(--green);
+            margin-top: 4px;
+            min-height: 1em;
         }
 
         /* ── toggle ── */
@@ -330,17 +315,16 @@
             justify-content: space-between;
             background: var(--surface2);
             border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 10px 12px;
+            border-radius: var(--radius);
+            padding: 10px 13px;
         }
 
         .toggle-name {
-            font-size: 0.8rem;
-            color: var(--text);
+            font-size: 0.79rem;
         }
 
         .toggle-desc {
-            font-size: 0.63rem;
+            font-size: 0.62rem;
             color: var(--muted);
             margin-top: 2px;
         }
@@ -365,7 +349,7 @@
             background: var(--border2);
             border-radius: 20px;
             cursor: pointer;
-            transition: background 0.25s;
+            transition: background 0.22s;
         }
 
         .slider::before {
@@ -377,12 +361,12 @@
             top: 3.5px;
             background: white;
             border-radius: 50%;
-            transition: transform 0.25s;
+            transition: transform 0.22s;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
         }
 
         .switch input:checked+.slider {
-            background: var(--accent2);
+            background: var(--green);
         }
 
         .switch input:checked+.slider::before {
@@ -399,9 +383,9 @@
         /* ── speaker grid ── */
         .speaker-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-            gap: 6px;
-            max-height: 150px;
+            grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+            gap: 5px;
+            max-height: 148px;
             overflow-y: auto;
             padding-right: 2px;
         }
@@ -410,160 +394,44 @@
             width: 4px;
         }
 
-        .speaker-grid::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
         .speaker-grid::-webkit-scrollbar-thumb {
             background: var(--border2);
             border-radius: 4px;
         }
 
         .spk-btn {
-            padding: 7px 6px;
+            padding: 7px 5px;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 7px;
             background: var(--surface2);
             font-family: var(--mono);
-            font-size: 0.64rem;
+            font-size: 0.63rem;
             color: var(--muted);
             cursor: pointer;
             text-align: center;
             text-transform: capitalize;
-            transition: border-color 0.15s, color 0.15s, background 0.15s;
+            transition: border-color 0.14s, color 0.14s, background 0.14s;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .spk-btn:hover {
-            border-color: var(--accent2);
-            color: var(--accent2);
+            border-color: var(--green);
+            color: var(--green);
         }
 
         .spk-btn.selected {
-            border-color: var(--accent2);
-            background: var(--accent-bg);
-            color: var(--accent2);
+            border-color: var(--green);
+            background: var(--green-bg);
+            color: var(--green);
             font-weight: 500;
         }
 
         .spk-loading {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: var(--muted);
             padding: 6px 0;
-        }
-
-        /* ── output ── */
-        .waveform-box {
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.8rem;
-            min-height: 165px;
-            padding: 1.5rem;
-        }
-
-        .wf-idle-icon {
-            font-size: 1.7rem;
-            opacity: 0.18;
-        }
-
-        .wf-idle-text {
-            font-size: 0.69rem;
-            color: var(--muted2);
-            text-align: center;
-            line-height: 1.9;
-        }
-
-        audio {
-            width: 100%;
-            border-radius: 8px;
-            accent-color: var(--accent2);
-            display: none;
-        }
-
-        .gen-bars {
-            display: none;
-            align-items: flex-end;
-            gap: 3px;
-            height: 28px;
-        }
-
-        .gen-bars.active {
-            display: flex;
-        }
-
-        .gen-bar {
-            width: 3px;
-            background: var(--accent2);
-            border-radius: 2px;
-            animation: barPulse 1.1s ease-in-out infinite;
-        }
-
-        .gen-bar:nth-child(1) {
-            animation-delay: 0s;
-            height: 35%;
-        }
-
-        .gen-bar:nth-child(2) {
-            animation-delay: .12s;
-            height: 65%;
-        }
-
-        .gen-bar:nth-child(3) {
-            animation-delay: .24s;
-            height: 100%;
-        }
-
-        .gen-bar:nth-child(4) {
-            animation-delay: .36s;
-            height: 55%;
-        }
-
-        .gen-bar:nth-child(5) {
-            animation-delay: .48s;
-            height: 25%;
-        }
-
-        .gen-bar:nth-child(6) {
-            animation-delay: .6s;
-            height: 75%;
-        }
-
-        .gen-bar:nth-child(7) {
-            animation-delay: .72s;
-            height: 45%;
-        }
-
-        @keyframes barPulse {
-
-            0%,
-            100% {
-                transform: scaleY(0.35);
-                opacity: 0.4;
-            }
-
-            50% {
-                transform: scaleY(1);
-                opacity: 1;
-            }
-        }
-
-        .output-meta {
-            font-size: 0.65rem;
-            color: var(--muted);
-            display: none;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .output-meta span {
-            color: var(--text);
         }
 
         /* ── buttons ── */
@@ -571,10 +439,10 @@
             background: var(--accent);
             color: #fff;
             border: none;
-            border-radius: 9px;
-            padding: 0.9rem 1.4rem;
+            border-radius: var(--radius);
+            padding: 0.88rem 1.4rem;
             font-family: var(--mono);
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
             width: 100%;
@@ -583,12 +451,12 @@
             justify-content: center;
             gap: 9px;
             letter-spacing: 0.04em;
-            transition: opacity 0.15s, transform 0.1s, box-shadow 0.2s;
+            transition: opacity 0.14s, transform 0.1s, box-shadow 0.18s;
         }
 
         .btn-generate:hover:not(:disabled) {
-            opacity: 0.86;
-            box-shadow: 0 4px 16px rgba(26, 26, 26, 0.16);
+            opacity: 0.84;
+            box-shadow: 0 4px 16px rgba(26, 26, 26, 0.18);
         }
 
         .btn-generate:active:not(:disabled) {
@@ -606,7 +474,7 @@
             border: 2px solid rgba(255, 255, 255, 0.25);
             border-top-color: #fff;
             border-radius: 50%;
-            animation: spin 0.65s linear infinite;
+            animation: spin 0.6s linear infinite;
             display: none;
             flex-shrink: 0;
         }
@@ -615,29 +483,130 @@
             display: block;
         }
 
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+        /* ═══════════════════════════════════════════════════
+       RIGHT COLUMN — OUTPUT + QUEUE
+    ════════════════════════════════════════════════════ */
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* ── waveform / output card ── */
+        .waveform-box {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            min-height: 155px;
+        }
+
+        .wf-idle-icon {
+            font-size: 1.6rem;
+            opacity: 0.18;
+        }
+
+        .wf-idle-text {
+            font-size: 0.67rem;
+            color: var(--muted2);
+            text-align: center;
+            line-height: 2;
+        }
+
+        audio {
+            width: 100%;
+            border-radius: 8px;
+            accent-color: var(--green);
+            display: none;
+        }
+
+        .gen-bars {
+            display: none;
+            align-items: flex-end;
+            gap: 3px;
+            height: 28px;
+        }
+
+        .gen-bars.active {
+            display: flex;
+        }
+
+        .gen-bar {
+            width: 3px;
+            background: var(--green);
+            border-radius: 2px;
+            animation: barPulse 1.1s ease-in-out infinite;
+        }
+
+        .gen-bar:nth-child(1) {
+            animation-delay: 0s;
+            height: 35%
+        }
+
+        .gen-bar:nth-child(2) {
+            animation-delay: .12s;
+            height: 65%
+        }
+
+        .gen-bar:nth-child(3) {
+            animation-delay: .24s;
+            height: 100%
+        }
+
+        .gen-bar:nth-child(4) {
+            animation-delay: .36s;
+            height: 55%
+        }
+
+        .gen-bar:nth-child(5) {
+            animation-delay: .48s;
+            height: 25%
+        }
+
+        .gen-bar:nth-child(6) {
+            animation-delay: .60s;
+            height: 75%
+        }
+
+        .gen-bar:nth-child(7) {
+            animation-delay: .72s;
+            height: 45%
+        }
+
+        .output-meta {
+            font-size: 0.63rem;
+            color: var(--muted);
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .output-meta span {
+            color: var(--text);
         }
 
         .btn-dl {
             background: transparent;
             border: 1px solid var(--border2);
-            border-radius: 9px;
+            border-radius: var(--radius);
             color: var(--muted);
-            padding: 0.7rem 1rem;
+            padding: 0.68rem 1rem;
             font-family: var(--mono);
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             cursor: pointer;
             width: 100%;
-            transition: border-color 0.2s, color 0.2s, background 0.2s;
+            transition: border-color 0.18s, color 0.18s, background 0.18s;
         }
 
         .btn-dl:hover:not(:disabled) {
-            border-color: var(--accent2);
-            color: var(--accent2);
-            background: var(--accent-bg);
+            border-color: var(--green);
+            color: var(--green);
+            background: var(--green-bg);
         }
 
         .btn-dl:disabled {
@@ -646,12 +615,12 @@
         }
 
         .statusbar {
-            font-size: 0.65rem;
+            font-size: 0.63rem;
             color: var(--muted2);
             min-height: 1em;
             text-align: center;
-            letter-spacing: 0.04em;
-            transition: color 0.2s;
+            letter-spacing: 0.05em;
+            transition: color 0.18s;
         }
 
         .statusbar.error {
@@ -662,56 +631,324 @@
             color: var(--ok);
         }
 
-        #refTextWrap {
-            transition: opacity 0.2s;
+        /* ── queue card ── */
+        .queue-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
+        .queue-badges {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .qbadge {
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--muted);
+        }
+
+        .qbadge.running {
+            border-color: var(--green);
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .qbadge.done {
+            border-color: #4a6741;
+            background: rgba(74, 103, 65, 0.07);
+            color: var(--ok);
+        }
+
+        .qbadge.error {
+            border-color: var(--error);
+            background: var(--error-bg);
+            color: var(--error);
+        }
+
+        .btn-clear {
+            font-size: 0.62rem;
+            color: var(--muted);
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 3px 9px;
+            cursor: pointer;
+            transition: color 0.15s, border-color 0.15s;
+        }
+
+        .btn-clear:hover {
+            color: var(--error);
+            border-color: var(--error);
+        }
+
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .job-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 11px 13px;
+            display: grid;
+            grid-template-columns: 30px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            transition: border-color 0.2s;
+        }
+
+        .job-card.running {
+            border-color: var(--green);
+        }
+
+        .job-card.done {
+            border-color: #4a6741;
+        }
+
+        .job-card.error {
+            border-color: var(--error);
+        }
+
+        .job-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            font-weight: 500;
+            flex-shrink: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .job-num.running {
+            background: var(--green-bg);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .job-num.done {
+            background: rgba(74, 103, 65, 0.08);
+            border-color: #4a6741;
+            color: var(--ok);
+        }
+
+        .job-num.error {
+            background: var(--error-bg);
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .job-body {}
+
+        .job-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .job-excerpt {
+            font-size: 0.62rem;
+            color: var(--muted2);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .job-msg {
+            font-size: 0.62rem;
+            margin-top: 3px;
+        }
+
+        .job-msg.ok {
+            color: var(--ok);
+        }
+
+        .job-msg.error {
+            color: var(--error);
+        }
+
+        .progress-bar {
+            height: 2px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--green);
+            border-radius: 2px;
+            animation: prog 1.8s ease-in-out infinite;
+        }
+
+        .job-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .btn-xs {
+            font-size: 0.6rem;
+            padding: 3px 8px;
+            border-radius: 5px;
+            border: 1px solid var(--border2);
+            background: var(--surface);
+            color: var(--muted);
+            cursor: pointer;
+            font-family: var(--mono);
+            white-space: nowrap;
+            transition: background 0.14s, color 0.14s, border-color 0.14s;
+        }
+
+        .btn-xs:hover:not(:disabled) {
+            border-color: var(--green);
+            color: var(--green);
+            background: var(--green-bg);
+        }
+
+        .btn-xs.del:hover {
+            border-color: var(--error);
+            color: var(--error);
+            background: var(--error-bg);
+        }
+
+        .btn-xs:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .empty-queue {
+            text-align: center;
+            padding: 1.8rem 1rem;
+            border: 1px dashed var(--border2);
+            border-radius: var(--radius);
+            font-size: 0.68rem;
+            color: var(--muted2);
+            line-height: 2;
+        }
+
+        /* helpers */
         #refTextWrap.hidden {
-            opacity: 0.2;
+            opacity: 0.25;
             pointer-events: none;
-        }
-
-        .mode-panel {
-            display: none;
-        }
-
-        .mode-panel.active {
-            display: contents;
         }
 
         /* ── footer ── */
         .footer {
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             color: var(--muted2);
             text-align: center;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            animation: fadeUp 0.7s ease 0.25s both;
             border-top: 1px solid var(--border);
             padding-top: 1.5rem;
+            animation: fadeUp 0.6s ease 0.2s both;
         }
 
-        @media (max-width: 780px) {
-            .page {
-                padding: 1.75rem 1.25rem 3rem;
+        /* ── animations ── */
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px)
             }
 
-            .main-grid {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes barPulse {
+
+            0%,
+            100% {
+                transform: scaleY(0.3);
+                opacity: 0.35
+            }
+
+            50% {
+                transform: scaleY(1);
+                opacity: 1
+            }
+        }
+
+        @keyframes prog {
+            0% {
+                width: 4%;
+                opacity: 1
+            }
+
+            70% {
+                width: 88%;
+                opacity: 1
+            }
+
+            100% {
+                width: 88%;
+                opacity: 0.3
+            }
+        }
+
+        @media (max-width: 820px) {
+            .workspace {
                 grid-template-columns: 1fr;
             }
 
+            .right-col {
+                order: -1;
+            }
+
+            .page {
+                padding: 1.75rem 1.25rem 3.5rem;
+            }
+
             .brand-name {
-                font-size: 1.8rem;
+                font-size: 1.75rem;
             }
         }
     </style>
 </head>
 
 <body>
-
     <div class="page">
 
-        <!-- header -->
+        <!-- ── header ── -->
         <header class="header">
             <div>
                 <div class="brand-name">Qwen3 <em>TTS</em></div>
@@ -723,16 +960,18 @@
             </div>
         </header>
 
-        <!-- tabs — populated dynamically from /health -->
+        <!-- ── mode tabs ── -->
         <div class="tabs" id="tabBar" style="display:none"></div>
 
-        <!-- grid -->
-        <div class="main-grid">
+        <!-- ════════════════════════════════════════════════════
+       WORKSPACE
+  ═════════════════════════════════════════════════════ -->
+        <div class="workspace">
 
-            <!-- ══════════════ CLONE MODE ══════════════ -->
+            <!-- ══════════════ CLONE ══════════════ -->
             <div class="mode-panel active" id="panel-clone">
                 <div class="card">
-                    <div class="card-label">Input · Clone</div>
+                    <div class="card-label">Voice Clone</div>
 
                     <div class="field">
                         <div class="field-label">Text to synthesise</div>
@@ -786,17 +1025,28 @@
                         </div>
                     </div>
 
-                    <button class="btn-generate" id="cloneBtn" onclick="generateClone()">
-                        <div class="spinner"></div>
-                        <span id="cloneBtnLabel">Generate Speech</span>
-                    </button>
+                    <!-- output filename for queue -->
+                    <div class="field">
+                        <div class="field-label">Output filename (for queue)</div>
+                        <input type="text" id="clone-filename" placeholder="e.g. narration_01  (.wav auto-appended)">
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                        <button class="btn-generate" id="cloneBtn" onclick="generateClone()">
+                            <div class="spinner"></div>
+                            <span id="cloneBtnLabel">Generate Now</span>
+                        </button>
+                        <button class="btn-generate" style="background:var(--green)" onclick="enqueueClone()">
+                            <span>+ Add to Queue</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- ══════════════ CUSTOM MODE ══════════════ -->
+            <!-- ══════════════ CUSTOM ══════════════ -->
             <div class="mode-panel" id="panel-custom">
                 <div class="card">
-                    <div class="card-label">Input · Custom Voice</div>
+                    <div class="card-label">Custom Voice</div>
 
                     <div class="field">
                         <div class="field-label">Text to synthesise</div>
@@ -838,11 +1088,10 @@
                 </div>
             </div>
 
-
-            <!-- DESIGN MODE -->
+            <!-- ══════════════ DESIGN ══════════════ -->
             <div class="mode-panel" id="panel-design">
                 <div class="card">
-                    <div class="card-label">Input · Voice Design</div>
+                    <div class="card-label">Voice Design</div>
 
                     <div class="field">
                         <div class="field-label">Text to synthesise</div>
@@ -851,8 +1100,8 @@
 
                     <div class="field">
                         <div class="field-label">Voice description</div>
-                        <textarea id="design-instruct" style="min-height:90px"
-                            placeholder="Describe the voice, e.g. A calm, deep male voice with a slight British accent…"></textarea>
+                        <textarea id="design-instruct" style="min-height:88px"
+                            placeholder="e.g. A calm, deep male voice with a slight British accent…"></textarea>
                     </div>
 
                     <div class="settings-row">
@@ -882,48 +1131,73 @@
                 </div>
             </div>
 
-            <!-- ══════════════ OUTPUT (shared) ══════════════ -->
-            <div class="card" style="align-self: start;">
-                <div class="card-label">Output</div>
+            <!-- ══════════════ RIGHT COLUMN (output + queue) ══════════════ -->
+            <div class="right-col">
 
-                <div class="waveform-box">
-                    <div class="gen-bars" id="genBars">
-                        <div class="gen-bar"></div>
-                        <div class="gen-bar"></div>
-                        <div class="gen-bar"></div>
-                        <div class="gen-bar"></div>
-                        <div class="gen-bar"></div>
-                        <div class="gen-bar"></div>
-                        <div class="gen-bar"></div>
+                <!-- output card -->
+                <div class="card">
+                    <div class="card-label">Output</div>
+
+                    <div class="waveform-box">
+                        <div class="gen-bars" id="genBars">
+                            <div class="gen-bar"></div>
+                            <div class="gen-bar"></div>
+                            <div class="gen-bar"></div>
+                            <div class="gen-bar"></div>
+                            <div class="gen-bar"></div>
+                            <div class="gen-bar"></div>
+                            <div class="gen-bar"></div>
+                        </div>
+                        <div class="wf-idle-icon" id="wfIcon">◎</div>
+                        <div class="wf-idle-text" id="wfText">Audio will appear here<br>after generation</div>
+                        <audio id="audioPlayer" controls></audio>
                     </div>
-                    <div class="wf-idle-icon" id="wfIcon">◎</div>
-                    <div class="wf-idle-text" id="wfText">Audio will appear here<br>after generation</div>
-                    <audio id="audioPlayer" controls></audio>
+
+                    <div class="output-meta" id="outputMeta">
+                        <div>Status &nbsp;<span id="metaStatus">—</span></div>
+                        <div>File &nbsp;&nbsp;&nbsp;<span id="metaFile">—</span></div>
+                    </div>
+
+                    <button class="btn-dl" id="dlBtn" onclick="downloadDirect()" disabled>↓ Download WAV</button>
+                    <div class="statusbar" id="statusbar"></div>
                 </div>
 
-                <div class="output-meta" id="outputMeta">
-                    <div>Status &nbsp;<span id="metaStatus">—</span></div>
-                    <div>File &nbsp;&nbsp;&nbsp;<span id="metaFile">—</span></div>
+                <!-- queue card (clone only) -->
+                <div class="card" id="queueCard" style="display:none">
+                    <div class="card-label">Clone Queue</div>
+
+                    <div class="queue-header-row">
+                        <div class="queue-badges" id="queueBadges"></div>
+                        <button class="btn-clear" onclick="clearDoneJobs()">clear done</button>
+                    </div>
+
+                    <div class="job-list" id="jobList">
+                        <div class="empty-queue">No jobs queued yet.<br>Use "Add to Queue" above.</div>
+                    </div>
                 </div>
 
-                <button class="btn-dl" id="dlBtn" onclick="download()" disabled>↓ Download WAV</button>
-                <div class="statusbar" id="statusbar"></div>
-            </div>
+            </div><!-- /right-col -->
 
-        </div>
+        </div><!-- /workspace -->
 
         <div class="footer">Qwen3-TTS · Local Inference · FastAPI + Uvicorn</div>
-    </div>
+    </div><!-- /page -->
 
     <script>
         const API = "http://localhost:9090";
+
         let audioBlob = null;
         let currentTab = "clone";
         let speakersLoaded = false;
 
-        // ── health ────────────────────────────────────────────────────────────────
-        let tabsInitialised = false;
+        // ── job queue state ───────────────────────────────────────────────────────
+        // jobs are stored client-side; backend is authoritative via job_id
+        let jobs = [];   // [{id, filename, status, text, blob, error, addedAt}]
+        let isProcessing = false;
+        let jobSeq = 0;
 
+        // ── health ────────────────────────────────────────────────────────────────
+        let tabsBuilt = false;
         const TAB_LABELS = { clone: "Voice Clone", custom: "Custom Voice", design: "Voice Design" };
 
         async function checkHealth() {
@@ -932,13 +1206,11 @@
             try {
                 const r = await fetch(`${API}/health`);
                 const d = await r.json();
-
-                // On first successful response, build the tab bar
-                if (!tabsInitialised) initTabs(d);
-
-                const loaded = currentTab === "clone" ? d.clone_model_loaded
-                    : currentTab === "custom" ? d.custom_model_loaded
-                        : d.design_model_loaded;
+                if (!tabsBuilt) buildTabs(d);
+                const loaded =
+                    currentTab === "clone" ? d.clone_model_loaded :
+                        currentTab === "custom" ? d.custom_model_loaded :
+                            d.design_model_loaded;
                 if (d.status === "ok" && loaded) {
                     dot.className = "status-dot online";
                     txt.textContent = "server online";
@@ -952,29 +1224,25 @@
             }
         }
 
-        function initTabs(health) {
+        function buildTabs(health) {
             const bar = document.getElementById("tabBar");
             bar.innerHTML = "";
-
-            const active = health.clone_model_loaded ? "clone"
-                : health.custom_model_loaded ? "custom"
-                    : health.design_model_loaded ? "design"
-                        : null;
+            const first = health.clone_model_loaded ? "clone" :
+                health.custom_model_loaded ? "custom" :
+                    health.design_model_loaded ? "design" : null;
 
             ["clone", "custom", "design"].forEach(tab => {
-                const loaded = health[`${tab}_model_loaded`];
-                if (!loaded) return;                          // hide tabs for unloaded models
+                if (!health[`${tab}_model_loaded`]) return;
                 const btn = document.createElement("button");
-                btn.className = "tab" + (tab === active ? " active" : "");
+                btn.className = "tab" + (tab === first ? " active" : "");
                 btn.textContent = TAB_LABELS[tab];
                 btn.onclick = () => switchTab(tab, btn);
                 bar.appendChild(btn);
             });
 
             bar.style.display = bar.children.length ? "" : "none";
-
-            if (active) switchTab(active, bar.querySelector(".tab.active"));
-            tabsInitialised = true;
+            if (first) switchTab(first, bar.querySelector(".tab.active"));
+            tabsBuilt = true;
         }
 
         checkHealth();
@@ -987,6 +1255,7 @@
             if (el) el.classList.add("active");
             document.querySelectorAll(".mode-panel").forEach(p => p.classList.remove("active"));
             document.getElementById(`panel-${tab}`).classList.add("active");
+            document.getElementById("queueCard").style.display = tab === "clone" ? "" : "none";
             resetOutput();
             if (tab === "custom") loadSpeakers();
         }
@@ -998,23 +1267,19 @@
             try {
                 const r = await fetch(`${API}/info/custom`);
                 const d = await r.json();
-                const speakers = d.supported_speakers || [];
-                if (!speakers.length) {
-                    grid.innerHTML = '<div class="spk-loading">No speakers available</div>';
-                    return;
-                }
+                const list = d.supported_speakers || [];
+                if (!list.length) { grid.innerHTML = '<div class="spk-loading">No speakers available</div>'; return; }
                 grid.innerHTML = "";
-                speakers.forEach(spk => {
+                list.forEach(spk => {
                     const btn = document.createElement("button");
                     btn.className = "spk-btn";
-                    btn.textContent = spk;
-                    btn.title = spk;
+                    btn.textContent = spk; btn.title = spk;
                     btn.onclick = () => selectSpeaker(spk, btn);
                     grid.appendChild(btn);
                 });
                 speakersLoaded = true;
             } catch {
-                grid.innerHTML = '<div class="spk-loading">Could not load speakers — is the server running?</div>';
+                grid.innerHTML = '<div class="spk-loading">Could not load speakers</div>';
             }
         }
 
@@ -1036,7 +1301,7 @@
 
         function onFileChange(e) {
             const f = e.target.files[0];
-            document.getElementById("dzFilename").textContent = f ? `✓  ${f.name}` : "";
+            document.getElementById("dzFilename").textContent = f ? "✓  " + f.name : "";
         }
 
         function onToggleXVec() {
@@ -1052,9 +1317,8 @@
 
         function resetOutput() {
             audioBlob = null;
-            const player = document.getElementById("audioPlayer");
-            player.style.display = "none";
-            player.src = "";
+            const p = document.getElementById("audioPlayer");
+            p.style.display = "none"; p.src = "";
             document.getElementById("genBars").classList.remove("active");
             document.getElementById("wfIcon").style.display = "block";
             document.getElementById("wfText").style.display = "block";
@@ -1076,19 +1340,18 @@
             }
         }
 
-        function showResult(blob) {
+        function showResult(blob, filename) {
             audioBlob = blob;
             const url = URL.createObjectURL(blob);
             const player = document.getElementById("audioPlayer");
-            player.src = url;
-            player.style.display = "block";
+            player.src = url; player.style.display = "block";
             document.getElementById("wfIcon").style.display = "none";
             document.getElementById("wfText").style.display = "none";
             document.getElementById("genBars").classList.remove("active");
             const meta = document.getElementById("outputMeta");
             meta.style.display = "flex";
             document.getElementById("metaStatus").textContent = "✓  ready";
-            document.getElementById("metaFile").textContent = `output.wav  (${(blob.size / 1024).toFixed(0)} KB)`;
+            document.getElementById("metaFile").textContent = (filename || "output.wav") + "  (" + (blob.size / 1024).toFixed(0) + " KB)";
             document.getElementById("dlBtn").disabled = false;
             setStatus("Generation complete.", "ok");
         }
@@ -1100,7 +1363,7 @@
             setStatus(msg, "error");
         }
 
-        // ── clone ─────────────────────────────────────────────────────────────────
+        // ── direct generate — clone ───────────────────────────────────────────────
         async function generateClone() {
             const text = document.getElementById("clone-text").value.trim();
             const refText = document.getElementById("refText").value.trim();
@@ -1128,8 +1391,8 @@
 
             try {
                 const res = await fetch(`${API}/tts/clone`, { method: "POST", body: fd });
-                if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || `HTTP ${res.status}`); }
-                showResult(await res.blob());
+                if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || "HTTP " + res.status); }
+                showResult(await res.blob(), "output.wav");
             } catch (e) {
                 showError(e.message);
             } finally {
@@ -1137,7 +1400,180 @@
             }
         }
 
-        // ── custom ────────────────────────────────────────────────────────────────
+        // ── enqueue clone ─────────────────────────────────────────────────────────
+        async function enqueueClone() {
+            const text = document.getElementById("clone-text").value.trim();
+            const refText = document.getElementById("refText").value.trim();
+            const lang = document.getElementById("clone-language").value;
+            const temp = parseFloat(document.getElementById("clone-temperature").value) || 0.9;
+            const xvec = document.getElementById("xvecOnly").checked;
+            const fileEl = document.getElementById("refAudio");
+            let filename = document.getElementById("clone-filename").value.trim();
+
+            if (!text) return setStatus("Text cannot be empty.", "error");
+            if (!fileEl.files[0]) return setStatus("Please provide a reference audio file.", "error");
+            if (!xvec && !refText) return setStatus("Provide a transcript, or enable speaker-embedding only.", "error");
+
+            if (!filename) filename = "output_" + (++jobSeq);
+            if (!filename.toLowerCase().endsWith(".wav")) filename += ".wav";
+
+            setStatus("Submitting to queue…");
+
+            const fd = new FormData();
+            fd.append("text", text);
+            fd.append("filename", filename);
+            fd.append("ref_text", xvec ? "" : refText);
+            fd.append("language", lang);
+            fd.append("x_vector_only", xvec);
+            fd.append("temperature", temp);
+            fd.append("ref_audio", fileEl.files[0]);
+
+            try {
+                const res = await fetch(`${API}/tts/clone/enqueue`, { method: "POST", body: fd });
+                if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || "HTTP " + res.status); }
+                const d = await res.json();
+
+                // capture file reference before clearing input
+                const audioFile = fileEl.files[0];
+
+                jobs.push({
+                    id: d.job_id,
+                    filename: d.filename,
+                    status: "pending",
+                    text: text,
+                    blob: null,
+                    error: null,
+                    addedAt: new Date().toLocaleTimeString(),
+                    audioFile,         // keep a ref in case of retry (not used yet)
+                });
+
+                // clear filename field
+                document.getElementById("clone-filename").value = "";
+                setStatus("Added to queue: " + d.filename, "ok");
+                renderQueue();
+                pollJob(d.job_id);
+
+            } catch (e) {
+                setStatus(e.message, "error");
+            }
+        }
+
+        // ── poll a single job ─────────────────────────────────────────────────────
+        async function pollJob(jobId) {
+            const INTERVAL = 2500;
+            const poll = async () => {
+                try {
+                    const r = await fetch(`${API}/tts/clone/status/${jobId}`);
+                    if (!r.ok) return;
+                    const d = await r.json();
+                    const job = jobs.find(j => j.id === jobId);
+                    if (!job) return;
+
+                    job.status = d.status;
+                    job.error = d.error;
+
+                    if (d.status === "done") {
+                        renderQueue();
+                        // fetch the audio blob
+                        const wav = await fetch(`${API}/tts/clone/wait/${jobId}`);
+                        if (wav.ok) {
+                            job.blob = await wav.blob();
+                            triggerAutoDownload(job);
+                            renderQueue();
+                        }
+                        return;
+                    }
+                    if (d.status === "error") { renderQueue(); return; }
+
+                    renderQueue();
+                    setTimeout(poll, INTERVAL);
+                } catch { setTimeout(poll, INTERVAL); }
+            };
+            poll();
+        }
+
+        function triggerAutoDownload(job) {
+            if (!job.blob) return;
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(job.blob);
+            a.download = job.filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function reDownload(id) {
+            const job = jobs.find(j => j.id === id);
+            if (job && job.blob) triggerAutoDownload(job);
+        }
+
+        function removeJob(id) {
+            jobs = jobs.filter(j => j.id !== id);
+            renderQueue();
+        }
+
+        async function clearDoneJobs() {
+            jobs = jobs.filter(j => j.status === "pending" || j.status === "running");
+            renderQueue();
+            // also clear on server
+            fetch(`${API}/tts/clone/queue`, { method: "DELETE" }).catch(() => { });
+        }
+
+        // ── render queue ──────────────────────────────────────────────────────────
+        function renderQueue() {
+            const pending = jobs.filter(j => j.status === "pending").length;
+            const running = jobs.filter(j => j.status === "running").length;
+            const done = jobs.filter(j => j.status === "done").length;
+            const failed = jobs.filter(j => j.status === "error").length;
+
+            const badges = document.getElementById("queueBadges");
+            badges.innerHTML = "";
+            const add = (txt, cls) => {
+                const s = document.createElement("span");
+                s.className = "qbadge " + (cls || ""); s.textContent = txt;
+                badges.appendChild(s);
+            };
+            add(pending + " pending");
+            if (running) add("processing…", "running");
+            if (done) add(done + " done", "done");
+            if (failed) add(failed + " failed", "error");
+
+            const list = document.getElementById("jobList");
+
+            if (!jobs.length) {
+                list.innerHTML = '<div class="empty-queue">No jobs queued yet.<br>Use "Add to Queue" above.</div>';
+                return;
+            }
+
+            list.innerHTML = jobs.map((job, i) => {
+                const iconMap = { pending: i + 1, running: "▶", done: "✓", error: "✕" };
+                const msgMap = {
+                    pending: "queued at " + job.addedAt,
+                    running: "synthesising…",
+                    done: "saved · " + job.filename,
+                    error: job.error || "generation failed",
+                };
+                const msgCls = job.status === "done" ? "ok" : job.status === "error" ? "error" : "";
+                const canDl = job.status === "done" && job.blob;
+                const canDel = job.status !== "running";
+
+                return `<div class="job-card ${job.status}">
+        <div class="job-num ${job.status}">${iconMap[job.status]}</div>
+        <div class="job-body">
+          <div class="job-name">${job.filename}</div>
+          <div class="job-excerpt">${job.text.slice(0, 60)}${job.text.length > 60 ? "…" : ""}</div>
+          <div class="job-msg ${msgCls}">${msgMap[job.status]}</div>
+          ${job.status === "running" ? '<div class="progress-bar"><div class="progress-fill"></div></div>' : ""}
+        </div>
+        <div class="job-actions">
+          ${canDl ? `<button class="btn-xs" onclick="reDownload('${job.id}')">↓ re-dl</button>` : ""}
+          <button class="btn-xs del" onclick="removeJob('${job.id}')" ${canDel ? "" : "disabled"}>✕</button>
+        </div>
+      </div>`;
+            }).join("");
+        }
+
+        // ── direct generate — custom ──────────────────────────────────────────────
         async function generateCustom() {
             const text = document.getElementById("custom-text").value.trim();
             const speaker = document.getElementById("selectedSpeaker").value;
@@ -1160,8 +1596,8 @@
 
             try {
                 const res = await fetch(`${API}/tts/custom`, { method: "POST", body: fd });
-                if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || `HTTP ${res.status}`); }
-                showResult(await res.blob());
+                if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || "HTTP " + res.status); }
+                showResult(await res.blob(), speaker + "_output.wav");
             } catch (e) {
                 showError(e.message);
             } finally {
@@ -1169,9 +1605,7 @@
             }
         }
 
-        // ── download ──────────────────────────────────────────────────────────────
-
-        // ── design ────────────────────────────────────────────────────────────────
+        // ── direct generate — design ──────────────────────────────────────────────
         async function generateDesign() {
             const text = document.getElementById("design-text").value.trim();
             const instruct = document.getElementById("design-instruct").value.trim();
@@ -1184,7 +1618,7 @@
             setGenerating("designBtn", "designBtnLabel", true);
             document.getElementById("outputMeta").style.display = "none";
             document.getElementById("dlBtn").disabled = true;
-            setStatus("Synthesising\u2026");
+            setStatus("Synthesising…");
 
             const fd = new FormData();
             fd.append("text", text);
@@ -1194,8 +1628,8 @@
 
             try {
                 const res = await fetch(`${API}/tts/design`, { method: "POST", body: fd });
-                if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || `HTTP ${res.status}`); }
-                showResult(await res.blob());
+                if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || "HTTP " + res.status); }
+                showResult(await res.blob(), "design_output.wav");
             } catch (e) {
                 showError(e.message);
             } finally {
@@ -1203,13 +1637,17 @@
             }
         }
 
-        function download() {
+        // ── manual download of the currently-previewing audio ────────────────────
+        function downloadDirect() {
             if (!audioBlob) return;
             const a = document.createElement("a");
             a.href = URL.createObjectURL(audioBlob);
             a.download = "qwen3_tts_output.wav";
             a.click();
         }
+
+        // ── initial queue render ──────────────────────────────────────────────────
+        renderQueue();
     </script>
 </body>
 
