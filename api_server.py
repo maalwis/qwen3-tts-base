@@ -44,7 +44,7 @@ def _resolve_model_path(repo_dir: str) -> str:
 # Base model (voice clone)
 CLONE_REPO_DIR = os.environ.get(
     "QWEN_TTS_REPO_DIR",
-    os.path.join(HF_HOME, "models--Qwen--Qwen3-TTS-12Hz-0.6B-Base"),
+    os.path.join(HF_HOME, "models--Qwen--Qwen3-TTS-12Hz-1.7B-Base"),
 )
 CLONE_MODEL_PATH = (
     os.path.join(CLONE_REPO_DIR, "snapshots", os.environ["QWEN_TTS_SNAPSHOT"])
@@ -144,7 +144,7 @@ def _load_models_sync():
     AutoProcessor.register(Qwen3TTSConfig, Qwen3TTSProcessor)
 
     if MODEL_MODE == "clone":
-        print("Loading Qwen3-TTS clone model …", flush=True)
+        print(f"[MODEL] Loading CLONE from: {CLONE_MODEL_PATH}", flush=True)
         tts_clone = Qwen3TTSModel.from_pretrained(CLONE_MODEL_PATH, attn_implementation="eager")
         tts_clone.model.eval()
         print("Clone model ready.", flush=True)
